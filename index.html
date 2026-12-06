@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#b9a2ff">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Pitix 4.20</title>
+<title>Pitix 4.23</title>
 <style>
 /* ===== Tema e base ===== */
 :root{
@@ -617,10 +617,11 @@ const I18N = (() => {
   return { t, lang: () => lang, set, choose, names: NAMES };
 })();
 /* ================= Termos de uso (V4.20): consentimento antes de jogar ================= */
-const TERMS_VERSION = '2026-12-05', TERMS_CONTACT = 'seu-email@exemplo.com'; // <- troque pelo e-mail de contato do desenvolvedor
+const TERMS_VERSION = '2026-12-07', TERMS_EMAIL = '', // <- opcional: coloque aqui o e-mail de contato do desenvolvedor
+  TERMS_URL = 'https://github.com/dmatosjunior12-hub/PITIX/issues', TERMS_CONTACT = TERMS_EMAIL ? `${TERMS_EMAIL} · ${TERMS_URL}` : TERMS_URL;
 const TERMS_TEXT = {
   pt: {
-    title: 'Termos de Uso e Privacidade', upd: 'Última atualização: 5 de dezembro de 2026',
+    title: 'Termos de Uso e Privacidade', upd: 'Última atualização: 7 de dezembro de 2026',
     hint: 'Role até o final para poder aceitar.', agree: 'Li e concordo com os Termos de Uso e a Política de Privacidade.',
     ok: 'Aceitar e continuar', no: 'Não concordo', denied: 'Para jogar, é preciso aceitar os termos. Você pode fechar esta página se não concordar.', close: 'Fechar', accepted: 'Aceito em',
     s: [
@@ -628,7 +629,7 @@ const TERMS_TEXT = {
       ['2. O que é o Pitix', 'O Pitix é um jogo de bichinho virtual feito para diversão. Ele não é um serviço de saúde, educação ou aconselhamento. O modo Foco (Pomodoro) é apenas um temporizador de apoio.'],
       ['3. Idade', 'Menores de 18 anos devem usar o jogo com a ciência e a autorização de um responsável legal. Responsáveis podem rever e excluir os dados do jogo a qualquer momento (veja o item 5).'],
       ['4. Moedas, itens e bichinhos virtuais', 'Moedas, itens, roupas, ovos e bichinhos são elementos virtuais sem valor monetário. Não podem ser trocados por dinheiro, não há reembolso e eles podem ser alterados, reequilibrados ou removidos em atualizações. O bichinho pode ir embora se for abandonado por muito tempo; isso faz parte das regras do jogo.'],
-      ['5. Dados e privacidade', 'O Pitix funciona neste aparelho e não exige conta, cadastro ou login. O progresso (bichinho, quarto, moedas, histórico e configurações) fica salvo apenas no armazenamento local do seu navegador ou aplicativo. O desenvolvedor não recebe, não coleta e não vende esses dados. Você pode exportar o save (backup) ou apagar tudo em Loja/Status > Dados > Reiniciar jogo, e também limpando os dados do navegador ou do app. Se você limpar esses dados sem exportar um save, o progresso será perdido.'],
+      ['5. Dados e privacidade', 'O Pitix funciona neste aparelho e não exige conta, cadastro ou login. O progresso (bichinho, quarto, moedas, histórico e configurações) fica salvo apenas no armazenamento local do seu navegador ou aplicativo. O desenvolvedor não recebe, não coleta e não vende esses dados. Você pode exportar o save (backup) ou apagar tudo em Loja/Status > Dados > Reiniciar jogo, e também limpando os dados do navegador ou do app. Se você limpar esses dados sem exportar um save, o progresso será perdido. O progresso salvo em um endereço (por exemplo, o arquivo no seu computador) não aparece em outro (por exemplo, o site): use Exportar e Importar save para transferi-lo. A hospedagem do site (Cloudflare e GitHub) pode registrar dados técnicos de acesso, como endereço IP, navegador e horário, conforme a política desses provedores; o Pitix não usa esses registros. Se você optar por entrar com sua conta Google, o Pitix guarda uma cópia do seu save numa pasta privada do aplicativo no seu Google Drive (permissão drive.appdata) e lê apenas seu nome e e-mail para mostrar quem está conectado. Esses dados ficam com o Google, sob a política dele, e o desenvolvedor não tem acesso a eles. Você pode sair da conta nos Ajustes e revogar o acesso a qualquer momento na sua conta Google.'],
       ['6. Amigos e Encontros (conexão direta)', 'O recurso de Encontro conecta dois aparelhos diretamente (WebRTC), sem servidor do Pitix. Ao conectar, seu amigo pode ver o cartão do seu bichinho (nome, aparência, nível e itens) e, como em qualquer conexão direta, o endereço de rede (IP) do seu aparelho. Conecte-se apenas com pessoas de confiança e não compartilhe códigos de convite com desconhecidos. Nomes de bichinhos e recados são escritos pelos usuários; não escreva conteúdo ofensivo, ilegal ou que exponha dados pessoais.'],
       ['7. Câmera e notificações', 'A câmera só é usada, se você permitir, para ler o QR Code do amigo. As imagens não são gravadas nem enviadas. As notificações são opcionais e podem ser desligadas nos ajustes. Em versões em aplicativo (APK), serviços de terceiros como OneSignal ou FCM podem tratar um identificador do aparelho para enviar notificações, conforme as políticas deles.'],
       ['8. Uso adequado', 'Não use o jogo para fraudar, atacar, assediar ou prejudicar outras pessoas, nem tente adulterar o programa de forma que afete terceiros.'],
@@ -640,7 +641,7 @@ const TERMS_TEXT = {
     ],
   },
   en: {
-    title: 'Terms of Use and Privacy', upd: 'Last updated: December 5, 2026',
+    title: 'Terms of Use and Privacy', upd: 'Last updated: December 7, 2026',
     hint: 'Scroll to the bottom to be able to accept.', agree: 'I have read and agree to the Terms of Use and the Privacy Policy.',
     ok: 'Accept and continue', no: 'I disagree', denied: 'You must accept the terms to play. You can close this page if you disagree.', close: 'Close', accepted: 'Accepted on',
     s: [
@@ -648,7 +649,7 @@ const TERMS_TEXT = {
       ['2. What Pitix is', 'Pitix is a virtual pet game made for fun. It is not a health, education or advisory service. Focus mode (Pomodoro) is only a helper timer.'],
       ['3. Age', 'Users under 18 must use the game with the knowledge and permission of a legal guardian. Guardians can review and delete the game data at any time (see item 5).'],
       ['4. Coins, items and virtual pets', 'Coins, items, clothes, eggs and pets are virtual elements with no monetary value. They cannot be exchanged for money, there are no refunds, and they may be changed, rebalanced or removed in updates. Your pet may leave if it is neglected for too long; this is part of the game rules.'],
-      ['5. Data and privacy', 'Pitix runs on this device and requires no account, registration or login. Your progress (pet, room, coins, history and settings) is saved only in the local storage of your browser or app. The developer does not receive, collect or sell this data. You can export a save (backup) or erase everything in Shop/Status > Data > Restart game, or by clearing your browser or app data. If you clear that data without exporting a save, your progress will be lost.'],
+      ['5. Data and privacy', 'Pitix runs on this device and requires no account, registration or login. Your progress (pet, room, coins, history and settings) is saved only in the local storage of your browser or app. The developer does not receive, collect or sell this data. You can export a save (backup) or erase everything in Shop/Status > Data > Restart game, or by clearing your browser or app data. If you clear that data without exporting a save, your progress will be lost. Progress saved at one address (for example, the file on your computer) does not appear at another (for example, the website): use Export and Import save to transfer it. The website hosting (Cloudflare and GitHub) may log technical access data, such as IP address, browser and time, under those providers\' policies; Pitix does not use these logs. If you choose to sign in with your Google account, Pitix keeps a copy of your save in a private app folder in your Google Drive (drive.appdata permission) and only reads your name and email to show who is connected. That data stays with Google under its policy, and the developer has no access to it. You can sign out in Settings and revoke access at any time in your Google account.'],
       ['6. Friends and Meetups (direct connection)', 'The Meetup feature connects two devices directly (WebRTC), without a Pitix server. When connected, your friend can see your pet card (name, appearance, level and items) and, as in any direct connection, your device\'s network address (IP). Connect only with people you trust and do not share invite codes with strangers. Pet names and notes are written by users; do not write offensive or illegal content or content that exposes personal data.'],
       ['7. Camera and notifications', 'The camera is only used, if you allow it, to read your friend\'s QR code. Images are neither recorded nor sent. Notifications are optional and can be turned off in settings. In app versions (APK), third-party services such as OneSignal or FCM may process a device identifier to send notifications, under their own policies.'],
       ['8. Proper use', 'Do not use the game to cheat, attack, harass or harm others, and do not tamper with the program in ways that affect third parties.'],
@@ -660,7 +661,7 @@ const TERMS_TEXT = {
     ],
   },
   es: {
-    title: 'Términos de Uso y Privacidad', upd: 'Última actualización: 5 de diciembre de 2026',
+    title: 'Términos de Uso y Privacidad', upd: 'Última actualización: 7 de diciembre de 2026',
     hint: 'Desplázate hasta el final para poder aceptar.', agree: 'He leído y acepto los Términos de Uso y la Política de Privacidad.',
     ok: 'Aceptar y continuar', no: 'No estoy de acuerdo', denied: 'Para jugar es necesario aceptar los términos. Puedes cerrar esta página si no estás de acuerdo.', close: 'Cerrar', accepted: 'Aceptado el',
     s: [
@@ -668,7 +669,7 @@ const TERMS_TEXT = {
       ['2. Qué es Pitix', 'Pitix es un juego de mascota virtual hecho para divertirse. No es un servicio de salud, educación ni asesoramiento. El modo Enfoque (Pomodoro) es solo un temporizador de apoyo.'],
       ['3. Edad', 'Los menores de 18 años deben usar el juego con el conocimiento y la autorización de un tutor legal. Los tutores pueden revisar y eliminar los datos del juego en cualquier momento (ver punto 5).'],
       ['4. Monedas, objetos y mascotas virtuales', 'Las monedas, objetos, ropa, huevos y mascotas son elementos virtuales sin valor monetario. No se pueden canjear por dinero, no hay reembolsos y pueden cambiarse, reequilibrarse o eliminarse en las actualizaciones. La mascota puede irse si se la abandona durante mucho tiempo; esto forma parte de las reglas del juego.'],
-      ['5. Datos y privacidad', 'Pitix funciona en este dispositivo y no requiere cuenta, registro ni inicio de sesión. Tu progreso (mascota, habitación, monedas, historial y ajustes) se guarda solo en el almacenamiento local de tu navegador o aplicación. El desarrollador no recibe, no recopila ni vende estos datos. Puedes exportar un guardado (copia de seguridad) o borrar todo en Tienda/Estado > Datos > Reiniciar juego, o limpiando los datos del navegador o de la app. Si limpias esos datos sin exportar un guardado, perderás tu progreso.'],
+      ['5. Datos y privacidad', 'Pitix funciona en este dispositivo y no requiere cuenta, registro ni inicio de sesión. Tu progreso (mascota, habitación, monedas, historial y ajustes) se guarda solo en el almacenamiento local de tu navegador o aplicación. El desarrollador no recibe, no recopila ni vende estos datos. Puedes exportar un guardado (copia de seguridad) o borrar todo en Tienda/Estado > Datos > Reiniciar juego, o limpiando los datos del navegador o de la app. Si limpias esos datos sin exportar un guardado, perderás tu progreso. El progreso guardado en una dirección (por ejemplo, el archivo en tu computadora) no aparece en otra (por ejemplo, el sitio web): usa Exportar e Importar guardado para transferirlo. El alojamiento del sitio (Cloudflare y GitHub) puede registrar datos técnicos de acceso, como dirección IP, navegador y hora, según las políticas de esos proveedores; Pitix no usa esos registros. Si decides iniciar sesión con tu cuenta de Google, Pitix guarda una copia de tu progreso en una carpeta privada de la aplicación en tu Google Drive (permiso drive.appdata) y solo lee tu nombre y correo para mostrar quién está conectado. Esos datos quedan con Google, bajo su política, y el desarrollador no tiene acceso a ellos. Puedes cerrar sesión en los Ajustes y revocar el acceso en cualquier momento desde tu cuenta de Google.'],
       ['6. Amigos y Encuentros (conexión directa)', 'La función de Encuentro conecta dos dispositivos directamente (WebRTC), sin servidor de Pitix. Al conectarte, tu amigo puede ver la tarjeta de tu mascota (nombre, apariencia, nivel y objetos) y, como en cualquier conexión directa, la dirección de red (IP) de tu dispositivo. Conéctate solo con personas de confianza y no compartas códigos de invitación con desconocidos. Los nombres de mascotas y las notas los escriben los usuarios; no escribas contenido ofensivo, ilegal o que exponga datos personales.'],
       ['7. Cámara y notificaciones', 'La cámara solo se usa, si lo permites, para leer el código QR de tu amigo. Las imágenes no se graban ni se envían. Las notificaciones son opcionales y se pueden desactivar en los ajustes. En las versiones de aplicación (APK), servicios de terceros como OneSignal o FCM pueden tratar un identificador del dispositivo para enviar notificaciones, según sus propias políticas.'],
       ['8. Uso adecuado', 'No uses el juego para hacer trampa, atacar, acosar o perjudicar a otras personas, ni manipules el programa de forma que afecte a terceros.'],
@@ -702,7 +703,7 @@ const Terms = {
     if (readOnly) {
       const r = Terms.record(), note = document.createElement('div'); note.style.cssText = 'font-size:12px;opacity:.75';
       if (r) note.textContent = `${T.accepted} ${new Date(r.at).toLocaleString()}`;
-      const c = btn(T.close, true); c.addEventListener('click', () => ov.remove()); box.append(note, c);
+      const c = btn(T.close, true); c.addEventListener('click', () => { ov.remove(); if (cb) cb(); }); box.append(note, c);
     } else {
       const hint = document.createElement('div'); hint.textContent = T.hint; hint.style.cssText = 'font-size:12px;opacity:.75';
       const lab = document.createElement('label'); lab.style.cssText = 'display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:600';
@@ -719,6 +720,134 @@ const Terms = {
       row.append(ok, no); box.append(hint, lab, row, msg);
     }
     ov.append(box); document.body.append(ov);
+  },
+};
+/* ================= Nuvem (V4.22): login com Google e save na pasta privada do app no Google Drive ================= */
+const CLOUD_CLIENT_ID = '798026010254-u1taj8itst8a8dkndg4pbrbgb15nkkuf.apps.googleusercontent.com'; // ID do cliente OAuth (público). O segredo do cliente NUNCA deve ir para este arquivo.
+const CLOUD_MSG = {
+  pt: { off: 'Login com Google indisponível: o ID do cliente ainda não foi configurado pelo desenvolvedor.', out: 'Entre com sua conta Google para guardar o save na nuvem. Ele fica numa pasta privada do app no seu Google Drive, e só o Pitix acessa.', inn: (n) => `Conectado como ${n}.`, syncing: 'Sincronizando…', ok: (t) => `Save na nuvem atualizado às ${t}.`, need: 'A sessão expirou. Toque em Reconectar para voltar a sincronizar.', err: 'Não foi possível sincronizar agora. O save deste aparelho continua seguro.', bIn: 'Entrar com Google', bRe: 'Reconectar', bSync: 'Sincronizar agora', bOut: 'Sair da conta', title: 'Qual save usar?', here: 'Neste aparelho', cloud: 'Na nuvem', useCloud: 'Usar o da nuvem', useHere: 'Manter este aparelho', later: 'Decidir depois', lead: 'Os dois saves são diferentes. O que você escolher substitui o outro. Se tiver dúvida, exporte um backup antes (Loja/Status > Dados).', gen: 'Ger.', coins: 'moedas', done: 'Save da nuvem carregado!', sent: 'Save enviado para a nuvem!', bye: 'Você saiu da conta Google. O save deste aparelho foi mantido.' },
+  en: { off: 'Google sign-in unavailable: the developer has not configured the client ID yet.', out: 'Sign in with your Google account to keep your save in the cloud. It lives in a private app folder in your Google Drive, and only Pitix can access it.', inn: (n) => `Signed in as ${n}.`, syncing: 'Syncing…', ok: (t) => `Cloud save updated at ${t}.`, need: 'Your session expired. Tap Reconnect to resume syncing.', err: 'Could not sync right now. The save on this device is still safe.', bIn: 'Sign in with Google', bRe: 'Reconnect', bSync: 'Sync now', bOut: 'Sign out', title: 'Which save to use?', here: 'On this device', cloud: 'In the cloud', useCloud: 'Use the cloud one', useHere: 'Keep this device', later: 'Decide later', lead: 'The two saves are different. Whichever you pick replaces the other. If in doubt, export a backup first (Shop/Status > Data).', gen: 'Gen.', coins: 'coins', done: 'Cloud save loaded!', sent: 'Save sent to the cloud!', bye: 'You signed out of Google. The save on this device was kept.' },
+  es: { off: 'Inicio de sesión con Google no disponible: el desarrollador aún no configuró el ID de cliente.', out: 'Inicia sesión con tu cuenta de Google para guardar tu progreso en la nube. Queda en una carpeta privada de la app en tu Google Drive y solo Pitix puede acceder.', inn: (n) => `Conectado como ${n}.`, syncing: 'Sincronizando…', ok: (t) => `Guardado en la nube actualizado a las ${t}.`, need: 'La sesión expiró. Toca Reconectar para volver a sincronizar.', err: 'No se pudo sincronizar ahora. El guardado de este dispositivo sigue seguro.', bIn: 'Iniciar sesión con Google', bRe: 'Reconectar', bSync: 'Sincronizar ahora', bOut: 'Cerrar sesión', title: '¿Qué guardado usar?', here: 'En este dispositivo', cloud: 'En la nube', useCloud: 'Usar el de la nube', useHere: 'Mantener este dispositivo', later: 'Decidir después', lead: 'Los dos guardados son distintos. El que elijas reemplaza al otro. Si tienes dudas, exporta una copia antes (Tienda/Estado > Datos).', gen: 'Gen.', coins: 'monedas', done: '¡Guardado de la nube cargado!', sent: '¡Guardado enviado a la nube!', bye: 'Cerraste sesión de Google. Se mantuvo el guardado de este dispositivo.' },
+};
+const Cloud = {
+  FILE: 'pitix-save.json', KEY: 'pitix.gsync', MKEY: 'pitix.gsync.meta', SCOPE: 'openid email profile https://www.googleapis.com/auth/drive.appdata',
+  game: null, tok: null, exp: 0, user: null, fileId: null, busy: false, dirty: false, timer: 0, state: 'idle', stamp: '', ui: null, armed: false,
+  M() { return CLOUD_MSG[I18N.lang()] || CLOUD_MSG.pt; },
+  configured() { return !!CLOUD_CLIENT_ID; },
+  enabled() { try { return localStorage.getItem(Cloud.KEY) === '1'; } catch (e) { return false; } },
+  setEnabled(on) { try { if (on) localStorage.setItem(Cloud.KEY, '1'); else { localStorage.removeItem(Cloud.KEY); localStorage.removeItem(Cloud.MKEY); } } catch (e) { /* sem storage */ } },
+  meta() { try { return JSON.parse(localStorage.getItem(Cloud.MKEY) || '{}') || {}; } catch (e) { return {}; } },
+  saveMeta(m) { try { localStorage.setItem(Cloud.MKEY, JSON.stringify(m)); } catch (e) { /* sem storage */ } },
+  attach(game) { Cloud.game = game; if (Cloud.enabled()) Cloud.arm(); document.addEventListener('visibilitychange', () => { if (document.hidden && Cloud.dirty && Cloud.tok) Cloud.upload().catch(() => {}); }); },
+  loadGIS() {
+    return new Promise((res, rej) => {
+      if (window.google && google.accounts && google.accounts.oauth2) { res(); return; }
+      const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+      s.onload = () => res(); s.onerror = () => rej(new Error('gis')); document.head.append(s);
+    });
+  },
+  async getToken(interactive) {
+    if (Cloud.tok && Date.now() < Cloud.exp - 60000) return Cloud.tok;
+    await Cloud.loadGIS();
+    return new Promise((res) => {
+      const c = google.accounts.oauth2.initTokenClient({
+        client_id: CLOUD_CLIENT_ID, scope: Cloud.SCOPE,
+        callback: (r) => { if (r && r.access_token) { Cloud.tok = r.access_token; Cloud.exp = Date.now() + (r.expires_in || 3600) * 1000; res(Cloud.tok); } else res(null); },
+        error_callback: () => res(null),
+      });
+      c.requestAccessToken({ prompt: interactive ? '' : 'none' });
+    });
+  },
+  async req(method, url, body, headers) {
+    const r = await fetch(url, { method, headers: { Authorization: 'Bearer ' + Cloud.tok, ...(headers || {}) }, body });
+    if (r.status === 401) { Cloud.tok = null; throw new Error('401'); }
+    if (!r.ok) throw new Error(String(r.status));
+    return r;
+  },
+  async find() {
+    const r = await Cloud.req('GET', `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${encodeURIComponent(`name='${Cloud.FILE}'`)}&fields=files(id,modifiedTime)`);
+    const j = await r.json(); const f = j.files && j.files[0]; Cloud.fileId = f ? f.id : null; return f || null;
+  },
+  async download(id) { const r = await Cloud.req('GET', `https://www.googleapis.com/drive/v3/files/${id}?alt=media`); return r.text(); },
+  async upload() {
+    if (!Cloud.game || !Cloud.tok) return;
+    const snap = Cloud.game.snapshot(), text = JSON.stringify(snap), ts = snap.lastTimestamp;
+    if (!Cloud.fileId) await Cloud.find();
+    if (Cloud.fileId) await Cloud.req('PATCH', `https://www.googleapis.com/upload/drive/v3/files/${Cloud.fileId}?uploadType=media`, text, { 'Content-Type': 'application/json' });
+    else {
+      const b = '-------pitix' + Date.now();
+      const body = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name: Cloud.FILE, parents: ['appDataFolder'] })}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${text}\r\n--${b}--`;
+      const r = await Cloud.req('POST', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', body, { 'Content-Type': 'multipart/related; boundary=' + b });
+      Cloud.fileId = (await r.json()).id;
+    }
+    Cloud.dirty = false; Cloud.saveMeta({ sub: Cloud.user && Cloud.user.sub, lastCloud: ts });
+    Cloud.stamp = new Date().toLocaleTimeString(); Cloud.setState('ok');
+  },
+  schedule() {
+    if (!Cloud.configured() || !Cloud.enabled() || !Cloud.tok) return;
+    Cloud.dirty = true;
+    if (!Cloud.timer) Cloud.timer = setTimeout(() => { Cloud.timer = 0; Cloud.upload().catch(Cloud.fail); }, 90000);
+  },
+  fail(e) { if (String(e && e.message) === '401') { Cloud.tok = null; Cloud.setState('need'); Cloud.arm(); } else Cloud.setState('err'); },
+  localTs() { try { const d = Cloud.game.storage.load(); return d ? d.lastTimestamp || 0 : 0; } catch (e) { return 0; } },
+  async sync(manual) {
+    if (Cloud.busy || !Cloud.configured()) return; Cloud.busy = true; Cloud.setState('syncing');
+    try {
+      const tok = await Cloud.getToken(!!manual);
+      if (!tok) { Cloud.setState('need'); Cloud.arm(); return; }
+      if (!Cloud.user) Cloud.user = await (await Cloud.req('GET', 'https://www.googleapis.com/oauth2/v3/userinfo')).json();
+      const f = await Cloud.find();
+      if (!f) { await Cloud.upload(); return; }
+      const res = StorageManager.parse(await Cloud.download(f.id));
+      if (!res.ok) { await Cloud.upload(); return; }
+      const cts = res.data.lastTimestamp || 0, lts = Cloud.localTs(), m = Cloud.meta(), linked = m.sub && Cloud.user && m.sub === Cloud.user.sub;
+      if (Math.abs(cts - lts) < 120000) { Cloud.saveMeta({ sub: Cloud.user.sub, lastCloud: cts }); Cloud.stamp = new Date().toLocaleTimeString(); Cloud.setState('ok'); }
+      else if (linked && lts > cts && m.lastCloud === cts) await Cloud.upload();
+      else Cloud.askChoice(res.data, cts, lts);
+    } catch (e) { Cloud.fail(e); } finally { Cloud.busy = false; }
+  },
+  sum(d, ts) { const M = Cloud.M(); return `${(d.pet && d.pet.name) || '?'} · ${M.gen} ${(d.pet && d.pet.gen) || 1} · ${d.coins | 0} ${M.coins} · ${new Date(ts).toLocaleString()}`; },
+  askChoice(cloudData, cts, lts) {
+    const M = Cloud.M(), g = Cloud.game, localData = g.storage.load() || g.snapshot();
+    const afterApply = async () => { Cloud.saveMeta({ sub: Cloud.user.sub, lastCloud: cts }); Cloud.stamp = new Date().toLocaleTimeString(); Cloud.setState('ok'); };
+    g.ui.modal({
+      title: M.title, lead: [M.lead, `${M.here}: ${Cloud.sum(localData, lts)}`, `${M.cloud}: ${Cloud.sum(cloudData, cts)}`],
+      buttons: [
+        { label: M.later, fn: () => { Cloud.setState('idle'); } },
+        { label: M.useHere, fn: () => { Cloud.upload().then(() => g.ui.toast(M.sent, 'good')).catch(Cloud.fail); } },
+        { label: M.useCloud, cls: 'primary', fn: async () => { try { const text = await Cloud.download(Cloud.fileId); const r = g.importText(text); if (r.ok) { await afterApply(); g.ui.toast(M.done, 'good'); } else Cloud.setState('err'); } catch (e) { Cloud.fail(e); } } },
+      ], dismiss: false,
+    });
+  },
+  async signIn() {
+    if (!Cloud.configured()) return;
+    Cloud.setEnabled(true); Cloud.tok = null; await Cloud.sync(true); Cloud.paint();
+  },
+  signOut() {
+    const M = Cloud.M();
+    try { if (Cloud.tok && window.google) google.accounts.oauth2.revoke(Cloud.tok, () => {}); } catch (e) { /* ok */ }
+    Cloud.tok = null; Cloud.user = null; Cloud.fileId = null; Cloud.dirty = false; Cloud.setEnabled(false); Cloud.state = 'idle'; Cloud.paint();
+    if (Cloud.game) Cloud.game.ui.toast(M.bye, 'good');
+  },
+  arm() {
+    if (Cloud.armed || !Cloud.configured()) return; Cloud.armed = true;
+    const h = () => { Cloud.armed = false; document.removeEventListener('pointerdown', h, true); if (Cloud.enabled() && !Cloud.tok) Cloud.sync(false); };
+    document.addEventListener('pointerdown', h, true);
+  },
+  setState(s) { Cloud.state = s; Cloud.paint(); },
+  paint() {
+    const u = Cloud.ui; if (!u || !u.note.isConnected) return; const M = Cloud.M();
+    if (!Cloud.configured()) { u.note.textContent = M.off; u.bIn.hidden = u.bSync.hidden = u.bOut.hidden = true; return; }
+    const on = Cloud.enabled(), name = Cloud.user && (Cloud.user.name || Cloud.user.email);
+    u.bIn.hidden = on && Cloud.state !== 'need'; u.bIn.textContent = on ? M.bRe : M.bIn; u.bSync.hidden = u.bOut.hidden = !on;
+    u.note.textContent = !on ? M.out : Cloud.state === 'need' ? M.need : Cloud.state === 'err' ? M.err : Cloud.state === 'syncing' ? M.syncing : Cloud.state === 'ok' ? `${name ? M.inn(name) + ' ' : ''}${M.ok(Cloud.stamp)}` : name ? M.inn(name) : M.syncing;
+  },
+  panel() {
+    const M = Cloud.M(), note = uiNote(''), bIn = uiBtn(M.bIn, 'sky small', () => Cloud.signIn()), bSync = uiBtn(M.bSync, 'small', () => Cloud.sync(true)), bOut = uiBtn(M.bOut, 'small', () => Cloud.signOut());
+    Cloud.ui = { note, bIn, bSync, bOut };
+    const box = el('div', {}, note, el('div', { class: 'btnrow' }, bIn, bSync, bOut));
+    setTimeout(() => Cloud.paint(), 0);
+    return box;
   },
 };
 
@@ -6670,6 +6799,7 @@ class UIController {
         g.cheat(key);
         if (key === 'hatch' || key === 'evolve' || key === 'mature') this.closeSheet();
       }))));
+    body.append(uiSect('Google', 'gift'), Cloud.panel());
     body.append(uiSect('Idioma · Language', 'paw'), el('div', { class: 'btnrow' },
       ...['en', 'pt', 'es'].map((l) => uiBtn(I18N.names[l], (I18N.lang() === l ? 'primary ' : '') + 'small', () => { if (I18N.lang() !== l) { I18N.set(l); try { this.game.save(); } catch (e) { /* ok */ } location.reload(); } }))));
     body.append(uiSect('Outros', 'paw'), el('div', { class: 'btnrow' },
@@ -7388,6 +7518,7 @@ class Game {
     const ok = this.storage.save(this.snapshot());
     this.savedAt = Date.now(); this.saveOk = ok;
     this.ui.onSave(ok);
+    Cloud.schedule();
     return ok;
   }
   loadGame() {
@@ -10096,7 +10227,8 @@ Object.assign(UIController.prototype, {
 /* ================= Inicialização ================= */
 Icons.hydrate();
 let game;
-I18N.choose(() => Terms.ask(() => { game = new Game(); game.start(); }));
+if (/[?&]terms\b/.test(location.search)) I18N.choose(() => Terms.show(true, () => { location.href = location.pathname; }));
+else I18N.choose(() => Terms.ask(() => { game = new Game(); Cloud.attach(game); game.start(); }));
 
 </script>
 </body>
