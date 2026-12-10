@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#b9a2ff">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Pitix 4.23</title>
+<title>Pitix 4.25</title>
 <style>
 /* ===== Tema e base ===== */
 :root{
@@ -738,7 +738,8 @@ const Cloud = {
   setEnabled(on) { try { if (on) localStorage.setItem(Cloud.KEY, '1'); else { localStorage.removeItem(Cloud.KEY); localStorage.removeItem(Cloud.MKEY); } } catch (e) { /* sem storage */ } },
   meta() { try { return JSON.parse(localStorage.getItem(Cloud.MKEY) || '{}') || {}; } catch (e) { return {}; } },
   saveMeta(m) { try { localStorage.setItem(Cloud.MKEY, JSON.stringify(m)); } catch (e) { /* sem storage */ } },
-  attach(game) { Cloud.game = game; if (Cloud.enabled()) Cloud.arm(); document.addEventListener('visibilitychange', () => { if (document.hidden && Cloud.dirty && Cloud.tok) Cloud.upload().catch(() => {}); }); },
+  attach(game) { Cloud.game = game; if (Cloud.enabled() && Cloud.configured()) { if (Cloud.tok) setTimeout(() => Cloud.sync(false), 1500); else Cloud.state = 'need'; } // sem token novo: o jogador toca em Reconectar (nunca abrimos o login sozinho)
+    document.addEventListener('visibilitychange', () => { if (document.hidden && Cloud.dirty && Cloud.tok) Cloud.upload().catch(() => {}); }); },
   loadGIS() {
     return new Promise((res, rej) => {
       if (window.google && google.accounts && google.accounts.oauth2) { res(); return; }
@@ -788,13 +789,13 @@ const Cloud = {
     Cloud.dirty = true;
     if (!Cloud.timer) Cloud.timer = setTimeout(() => { Cloud.timer = 0; Cloud.upload().catch(Cloud.fail); }, 90000);
   },
-  fail(e) { if (String(e && e.message) === '401') { Cloud.tok = null; Cloud.setState('need'); Cloud.arm(); } else Cloud.setState('err'); },
+  fail(e) { if (String(e && e.message) === '401') { Cloud.tok = null; Cloud.setState('need'); } else Cloud.setState('err'); },
   localTs() { try { const d = Cloud.game.storage.load(); return d ? d.lastTimestamp || 0 : 0; } catch (e) { return 0; } },
   async sync(manual) {
     if (Cloud.busy || !Cloud.configured()) return; Cloud.busy = true; Cloud.setState('syncing');
     try {
       const tok = await Cloud.getToken(!!manual);
-      if (!tok) { Cloud.setState('need'); Cloud.arm(); return; }
+      if (!tok) { Cloud.setState('need'); return; }
       if (!Cloud.user) Cloud.user = await (await Cloud.req('GET', 'https://www.googleapis.com/oauth2/v3/userinfo')).json();
       const f = await Cloud.find();
       if (!f) { await Cloud.upload(); return; }
@@ -826,14 +827,10 @@ const Cloud = {
   signOut() {
     const M = Cloud.M();
     try { if (Cloud.tok && window.google) google.accounts.oauth2.revoke(Cloud.tok, () => {}); } catch (e) { /* ok */ }
-    Cloud.tok = null; Cloud.user = null; Cloud.fileId = null; Cloud.dirty = false; Cloud.setEnabled(false); Cloud.state = 'idle'; Cloud.paint();
+    Cloud.tok = null; Cloud.user = null; Cloud.fileId = null; Cloud.dirty = false; Cloud.setEnabled(false); try { localStorage.setItem('pitix.gsync.skip', '1'); } catch (e) { /* ok */ } Cloud.state = 'idle'; Cloud.paint();
     if (Cloud.game) Cloud.game.ui.toast(M.bye, 'good');
   },
-  arm() {
-    if (Cloud.armed || !Cloud.configured()) return; Cloud.armed = true;
-    const h = () => { Cloud.armed = false; document.removeEventListener('pointerdown', h, true); if (Cloud.enabled() && !Cloud.tok) Cloud.sync(false); };
-    document.addEventListener('pointerdown', h, true);
-  },
+  arm() { /* removido: abrir o login do Google em qualquer toque causava pop-ups repetidos */ },
   setState(s) { Cloud.state = s; Cloud.paint(); },
   paint() {
     const u = Cloud.ui; if (!u || !u.note.isConnected) return; const M = Cloud.M();
@@ -849,6 +846,39 @@ const Cloud = {
     setTimeout(() => Cloud.paint(), 0);
     return box;
   },
+};
+
+const CLOUD_GATE = {
+  pt: { t1: 'Entrar no Pitix', d1: 'Entre com sua conta Google para guardar seu bichinho na nuvem e continuar de qualquer aparelho. Sem conta, o jogo salva só neste aparelho.', in: 'Entrar com Google', back: (n) => `Continuar como ${n}`, d2: 'Bem-vindo de volta! Toque para reconectar e sincronizar seu save.', no: 'Jogar sem conta', no2: 'Jogar sem conectar', err: 'Não foi possível entrar agora. Tente de novo ou jogue sem conta (você pode entrar depois em Loja/Status > Dados).', wait: 'Conectando…' },
+  en: { t1: 'Sign in to Pitix', d1: 'Sign in with your Google account to keep your pet in the cloud and continue from any device. Without an account, the game saves only on this device.', in: 'Sign in with Google', back: (n) => `Continue as ${n}`, d2: 'Welcome back! Tap to reconnect and sync your save.', no: 'Play without an account', no2: 'Play without connecting', err: 'Could not sign in right now. Try again or play without an account (you can sign in later in Shop/Status > Data).', wait: 'Connecting…' },
+  es: { t1: 'Entrar en Pitix', d1: 'Inicia sesión con tu cuenta de Google para guardar tu mascota en la nube y continuar desde cualquier dispositivo. Sin cuenta, el juego guarda solo en este dispositivo.', in: 'Iniciar sesión con Google', back: (n) => `Continuar como ${n}`, d2: '¡Bienvenido de nuevo! Toca para reconectar y sincronizar tu guardado.', no: 'Jugar sin cuenta', no2: 'Jugar sin conectar', err: 'No se pudo iniciar sesión ahora. Inténtalo de nuevo o juega sin cuenta (puedes entrar después en Tienda/Estado > Datos).', wait: 'Conectando…' },
+};
+Cloud.gate = function (cb) {
+  const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ok */ } };
+  const linked = Cloud.enabled();
+  if (!Cloud.configured() || (!linked && lsGet('pitix.gsync.skip') === '1')) { cb(); return; }
+  const G = CLOUD_GATE[I18N.lang()] || CLOUD_GATE.pt, name = lsGet('pitix.gsync.name');
+  Cloud.loadGIS().catch(() => {});
+  const ov = document.createElement('div'); ov.setAttribute('data-noi18n', '1');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:9997;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:linear-gradient(160deg,#b9a2ff,#ffc2e0);font-family:system-ui,sans-serif;color:#3a2748;text-align:center';
+  const h = document.createElement('div'); h.textContent = linked ? 'Pitix' : G.t1; h.style.cssText = 'font-size:34px;font-weight:800';
+  const p = document.createElement('div'); p.textContent = linked ? G.d2 : G.d1; p.style.cssText = 'max-width:420px;font-size:15px;line-height:1.4';
+  const msg = document.createElement('div'); msg.style.cssText = 'max-width:420px;font-size:13px;font-weight:600;color:#a8284a;min-height:18px';
+  const mk = (label, primary) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.style.cssText = `width:min(300px,82vw);padding:14px 18px;font-size:17px;font-weight:700;border:3px solid #3a2748;border-radius:16px;cursor:pointer;color:#3a2748;box-shadow:0 4px 0 #3a2748;background:${primary ? '#fffaf0' : 'transparent'}`; return b; };
+  const bIn = mk(linked && name ? G.back(name) : G.in, true), bNo = mk(linked ? G.no2 : G.no, false);
+  bNo.style.boxShadow = 'none'; bNo.style.borderStyle = 'dashed';
+  const done = () => { ov.remove(); cb(); };
+  bIn.addEventListener('click', async () => {
+    bIn.disabled = bNo.disabled = true; msg.style.color = '#3a2748'; msg.textContent = G.wait;
+    try {
+      const tok = await Cloud.getToken(true);
+      if (!tok) throw new Error('no token');
+      Cloud.user = await (await Cloud.req('GET', 'https://www.googleapis.com/oauth2/v3/userinfo')).json();
+      lsSet('pitix.gsync.name', Cloud.user.name || Cloud.user.email || ''); Cloud.setEnabled(true); lsSet('pitix.gsync.skip', '0'); done();
+    } catch (e) { bIn.disabled = bNo.disabled = false; msg.style.color = '#a8284a'; msg.textContent = G.err; }
+  });
+  bNo.addEventListener('click', () => { if (!linked) lsSet('pitix.gsync.skip', '1'); done(); });
+  ov.append(h, p, bIn, bNo, msg); document.body.append(ov);
 };
 
 
@@ -10228,7 +10258,7 @@ Object.assign(UIController.prototype, {
 Icons.hydrate();
 let game;
 if (/[?&]terms\b/.test(location.search)) I18N.choose(() => Terms.show(true, () => { location.href = location.pathname; }));
-else I18N.choose(() => Terms.ask(() => { game = new Game(); Cloud.attach(game); game.start(); }));
+else I18N.choose(() => Terms.ask(() => Cloud.gate(() => { game = new Game(); Cloud.attach(game); game.start(); })));
 
 </script>
 </body>
